@@ -95,7 +95,6 @@ apps/web/
 
 ```
 MICROCMS_API_KEY          # microCMS APIキー
-PUBLIC_GA_MEASUREMENT_ID  # GA4 の測定 ID（任意）
 ```
 
 Worker の実行時（本番は `wrangler secret put`、ローカルは `apps/web/.dev.vars`。見本は `apps/web/.dev.vars.example`）:
