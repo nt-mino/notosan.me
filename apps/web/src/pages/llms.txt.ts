@@ -43,6 +43,11 @@ export const GET: APIRoute = async ({ site: origin }) => {
       'Zenn・note・Flarely のメディアに書いた記事の一覧です。',
     ),
     link(
+      '日記',
+      url('/diary'),
+      'しずかなインターネットに書いている日記の一覧です。',
+    ),
+    link(
       'お問い合わせ',
       url('/contact'),
       '新規開発・技術支援・技術顧問など、お仕事のご相談はこちらからどうぞ。',
