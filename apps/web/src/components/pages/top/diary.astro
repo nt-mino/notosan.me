@@ -1,0 +1,19 @@
+---
+import DiaryList from "@/components/common/diary-list.astro";
+import SectionTitle from "@/components/common/section-title.astro";
+import { getDiaryEntries } from "@/lib/diary";
+
+const DIARY_COUNT = 3;
+
+const entries = (await getDiaryEntries()).slice(0, DIARY_COUNT);
+---
+
+{entries.length > 0 && (
+  <section id="diary" class="pad" aria-labelledby="h-diary">
+    <SectionTitle id="h-diary" en="Diary" lead="日々のことを、しずかなインターネットに書いています" />
+    <DiaryList entries={entries} groupByMonth={false} />
+    <p class="more center">
+      <a class="btn ghost" href="/diary">日記一覧を見る</a>
+    </p>
+  </section>
+)}
