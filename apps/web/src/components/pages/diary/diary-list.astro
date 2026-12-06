@@ -1,0 +1,36 @@
+---
+import type { DiaryEntry } from "@/lib/diary";
+import { formatDate, formatWeekday } from "@/utils/format";
+
+export interface Props {
+	entries: DiaryEntry[];
+}
+
+const { entries } = Astro.props;
+
+const months = Map.groupBy(entries, (entry) => formatDate(entry.date).slice(0, 7));
+---
+
+<div class="diary">
+  {[...months].map(([month, items]) => (
+    <section class="dy-month" aria-label={month}>
+      <h2 class="dy-ym" translate="no">{month}</h2>
+      <ol class="dy-list">
+        {items.map((entry) => (
+          <li>
+            <a class="dy" href={entry.url} rel="noopener" target="_blank">
+              <time class="dy-day" datetime={entry.date} translate="no">
+                <span class="dy-dd">{formatDate(entry.date).slice(8)}</span>
+                <span class="dy-wd">{formatWeekday(entry.date)}</span>
+              </time>
+              <span class="dy-body">
+                <span class="dy-tt">{entry.title}</span>
+                {entry.excerpt && <span class="dy-ex">{entry.excerpt}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>

@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "noto",
-  "main": "@astrojs/cloudflare/entrypoints/server",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-17",
   "routes": [{ "pattern": "notosan.me", "custom_domain": true }],
   "compatibility_flags": ["nodejs_compat"],
@@ -9,6 +9,8 @@
     "binding": "ASSETS",
     "directory": "./dist",
   },
+  // 1 時間ごとに sizu.me を見て、新しい日記があればサイトを作り直す
+  "triggers": { "crons": ["0 * * * *"] },
   "observability": {
     "enabled": true,
   },

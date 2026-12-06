@@ -1,0 +1,31 @@
+---
+import SectionTitle from "@/components/common/section-title.astro";
+import SiteFooter from "@/components/common/site-footer.astro";
+import SiteHeader from "@/components/common/site-header.astro";
+import DiaryList from "@/components/pages/diary/diary-list.astro";
+import Layout from "@/layouts/Layout.astro";
+import { diarySource, getDiaryEntries } from "@/lib/diary";
+
+const entries = await getDiaryEntries();
+---
+
+<Layout
+  title="日記 - 能戸 成琉"
+  description="しずかなインターネットに書いている日記の一覧です。"
+>
+  <SiteHeader />
+  <main id="main" class="col pad">
+    <SectionTitle as="h1" id="h-diary" en="Diary" lead="日々のことを、しずかなインターネットに書いています" />
+    {entries.length > 0 ? (
+      <DiaryList entries={entries} />
+    ) : (
+      <p class="dy-empty">まだ日記はありません。</p>
+    )}
+    <p class="more">
+      <a href={diarySource.url} rel="noopener" target="_blank">
+        {diarySource.name}で読む
+      </a>
+    </p>
+  </main>
+  <SiteFooter />
+</Layout>
