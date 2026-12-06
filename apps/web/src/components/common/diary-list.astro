@@ -4,24 +4,29 @@ import { formatDate, formatWeekday } from "@/utils/format";
 
 export interface Props {
 	entries: DiaryEntry[];
+	groupByMonth?: boolean;
 }
 
-const { entries } = Astro.props;
+const { entries, groupByMonth = true } = Astro.props;
 
-const months = Map.groupBy(entries, (entry) => formatDate(entry.date).slice(0, 7));
+const toMonth = (entry: DiaryEntry) => formatDate(entry.date).slice(0, 7);
+// 月の見出しを出さないときは、日付の下に曜日ではなく年月を出す
+const groups: [string | undefined, DiaryEntry[]][] = groupByMonth
+	? [...Map.groupBy(entries, toMonth)]
+	: [[undefined, entries]];
 ---
 
 <div class="diary">
-  {[...months].map(([month, items]) => (
+  {groups.map(([month, items]) => (
     <section class="dy-month" aria-label={month}>
-      <h2 class="dy-ym" translate="no">{month}</h2>
-      <ol class="dy-list">
+      {month && <h2 class="dy-ym" translate="no">{month}</h2>}
+      <ol class:list={["dy-list", { "dy-flat": !month }]}>
         {items.map((entry) => (
           <li>
             <a class="dy" href={entry.url} rel="noopener" target="_blank">
               <time class="dy-day" datetime={entry.date} translate="no">
                 <span class="dy-dd">{formatDate(entry.date).slice(8)}</span>
-                <span class="dy-wd">{formatWeekday(entry.date)}</span>
+                <span class="dy-wd">{month ? formatWeekday(entry.date) : toMonth(entry)}</span>
               </time>
               <span class="dy-body">
                 <span class="dy-tt">{entry.title}</span>

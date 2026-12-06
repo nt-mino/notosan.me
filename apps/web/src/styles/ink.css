@@ -1102,3 +1102,6 @@ a.dy:hover .dy-tt {
     font-size: 16px;
   }
 }
+.dy-flat {
+  border-top: 1px solid var(--color-ink-fg);
+}
